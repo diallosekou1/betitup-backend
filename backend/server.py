@@ -298,15 +298,20 @@ async def get_chart_data(symbol: str, timeframe: str = "1d"):
         volumes.append(random.randint(100000, 5000000))
     
     # Generate technical indicators
-    rsi_values = [random.uniform(20, 80) for _ in range(num_points)]
-    macd_values = [random.uniform(-2, 2) for _ in range(num_points)]
+    rsi_values = [round(random.uniform(20, 80), 2) for _ in range(num_points)]
+    macd_values = [round(random.uniform(-2, 2), 4) for _ in range(num_points)]
     sma_20 = []
     
     for i in range(num_points):
         if i < 20:
             sma_20.append(None)
         else:
-            sma_20.append(round(sum(prices[i-19:i+1]) / 20, 2))
+            avg_price = sum(prices[i-19:i+1]) / 20
+            # Ensure the value is finite and JSON serializable
+            if not (avg_price != avg_price or avg_price == float('inf') or avg_price == float('-inf')):
+                sma_20.append(round(avg_price, 2))
+            else:
+                sma_20.append(None)
     
     chart_data = ChartData(
         symbol=symbol,
