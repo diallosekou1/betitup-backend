@@ -293,6 +293,10 @@ async def get_chart_data(symbol: str, timeframe: str = "1d"):
         change = random.uniform(-0.03, 0.03) + (base_price - current_price) * 0.01
         current_price *= (1 + change)
         
+        # Ensure price is valid and finite
+        if current_price != current_price or current_price == float('inf') or current_price == float('-inf') or current_price <= 0:
+            current_price = base_price * random.uniform(0.95, 1.05)
+        
         dates.append(date.isoformat())
         prices.append(round(current_price, 2))
         volumes.append(random.randint(100000, 5000000))
