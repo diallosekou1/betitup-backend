@@ -80,7 +80,7 @@ class ChartData(BaseModel):
     symbol: str
     timeframe: str
     data: List[Dict[str, Any]]
-    indicators: Dict[str, List[float]]
+    indicators: Dict[str, List[Optional[float]]]
 
 # Mock data for different asset types
 MOCK_STOCKS = [
