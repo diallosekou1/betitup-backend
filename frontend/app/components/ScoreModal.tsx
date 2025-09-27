@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
+import TradePanel from './TradePanel';
+
 interface ScoreModalProps {
   visible: boolean;
   asset: any;
