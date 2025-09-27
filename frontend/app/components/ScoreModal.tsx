@@ -19,6 +19,65 @@ interface ScoreModalProps {
 }
 
 export default function ScoreModal({ visible, asset, score, loading, onClose }: ScoreModalProps) {
+  const getRationaleText = (score: any) => {
+    if (!score) return '';
+    
+    const factors = [];
+    
+    // Volatility analysis
+    if (score.volatility_score >= 2) {
+      factors.push('High volatility detected');
+    }
+    
+    // Volume analysis
+    if (score.volume_score >= 2) {
+      factors.push('Strong volume activity');
+    }
+    
+    // Momentum analysis
+    const rsi = score.technical_indicators?.rsi;
+    const macd = score.technical_indicators?.macd;
+    
+    if (rsi && rsi < 30) {
+      factors.push('RSI indicates oversold conditions');
+    } else if (rsi && rsi > 70) {
+      factors.push('RSI indicates overbought conditions');
+    }
+    
+    if (macd && macd > 0) {
+      factors.push('MACD shows bullish momentum');
+    } else if (macd && macd < 0) {
+      factors.push('MACD shows bearish momentum');
+    }
+    
+    // Sentiment analysis
+    if (score.sentiment_score >= 2) {
+      factors.push('Positive market sentiment');
+    } else if (score.sentiment_score < 1) {
+      factors.push('Negative market sentiment');
+    }
+    
+    // Generate recommendation rationale
+    let rationale = '';
+    if (score.rating === 'Strong Buy') {
+      rationale = 'Strong Buy: Multiple bullish indicators align. ';
+    } else if (score.rating === 'Buy') {
+      rationale = 'Buy: Favorable conditions with manageable risk. ';
+    } else if (score.rating === 'Hold') {
+      rationale = 'Hold: Mixed signals suggest cautious approach. ';
+    } else if (score.rating === 'Sell') {
+      rationale = 'Sell: Multiple bearish indicators present. ';
+    } else {
+      rationale = 'Strong Sell: Significant risk factors identified. ';
+    }
+    
+    if (factors.length > 0) {
+      rationale += factors.join(', ') + '.';
+    }
+    
+    return rationale;
+  };
+
   const getRatingColor = (rating: string) => {
     switch (rating) {
       case 'Strong Buy': return '#30D158';
