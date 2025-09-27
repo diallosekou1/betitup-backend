@@ -261,6 +261,9 @@ export default function ScoreModal({ visible, asset, score, loading, onClose }: 
                   </View>
                 </View>
               </View>
+
+              {/* Trade Panel Placeholder */}
+              <TradePanel asset={asset} />
             </>
           ) : (
             <View style={styles.errorContainer}>
