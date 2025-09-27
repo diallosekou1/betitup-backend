@@ -58,7 +58,7 @@ export default function Index() {
           <Tab.Screen 
             name="Scanner" 
             component={ScannerScreen}
-            options={{ title: 'TradeItUp Scanner' }}
+            options={{ title: 'BetItUp Scanner' }}
           />
           <Tab.Screen 
             name="Watchlist" 
