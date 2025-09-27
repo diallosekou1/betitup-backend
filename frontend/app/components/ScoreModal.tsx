@@ -79,6 +79,16 @@ export default function ScoreModal({ visible, asset, score, loading, onClose }: 
                 </View>
               </View>
 
+              {/* Score Rationale */}
+              <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Score Rationale</Text>
+                <View style={styles.rationaleContainer}>
+                  <Text style={styles.rationaleText}>
+                    {getRationaleText(score)}
+                  </Text>
+                </View>
+              </View>
+
               {/* Score Breakdown */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Score Breakdown</Text>
